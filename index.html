@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harnoorpreet Sekhon</title>
+<meta name="claude:search" content="Personal 3D résumé site of Harnoorpreet Sekhon, data analyst. A 3D character with curly hair and stickers on her face looks at the cursor; scrolling zooms the camera from sticker to sticker beside a career timeline, then dark panels of apps, skills and certifications slide sideways. Grainy sage green, cinematic. Also: scroll-driven portfolio, interactive CV.">
+<!-- Layout, styling and scroll choreography adapted from sen-3d-resume by Sen Zheng (MIT licence, see LICENSE-sen-3d-resume.txt). -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mansalva&family=Cormorant+Upright:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f4f1ea;--muted:rgba(244,241,234,.68);--line:rgba(244,241,234,.16);--warm:#ffd9b3;--m:clamp(16px,2.4vh,30px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overscroll-behavior:none}
+body{background:#0a0e16;color:var(--ink);color-scheme:dark;font:16px/1.6 "Helvetica Neue",Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#scene,#scene canvas,#scrim,#fog,#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#scene{background:linear-gradient(#93a787,#bfc09c)}#scene canvas{position:absolute}
+#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#foot{position:fixed;inset:auto 0 0;height:46vh;pointer-events:none;background:linear-gradient(to top,rgba(9,33,22,.62),rgba(9,33,22,0))}
+#scrim{opacity:0;background:linear-gradient(to right,rgba(10,14,22,0) 20%,rgba(10,14,22,.8) 58%,rgba(10,14,22,1) 92%)}
+#rail{position:fixed;inset:-2px -2px -2px auto;width:min(680px,52vw);pointer-events:none;opacity:0;background:rgba(10,14,22,.2);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);-webkit-mask:linear-gradient(to right,transparent,#000 46%);mask:linear-gradient(to right,transparent,#000 46%)}
+#fog{background:#080b12;opacity:0}
+#grain{inset:-128px;width:auto;height:auto;mix-blend-mode:multiply;opacity:.42;animation:gr 2.4s steps(1) infinite}
+@keyframes gr{25%{transform:translate(61px,-37px)}50%{transform:translate(-48px,72px)}75%{transform:translate(33px,95px)}}
+#chrome{position:fixed;inset:0;z-index:12;pointer-events:none}
+#chrome>i{position:absolute;inset:var(--m);border:1px solid rgba(244,241,234,.14)}
+#chrome>b{position:absolute;font:13px/1 sans-serif;color:rgba(244,241,234,.5);transform:translate(-50%,-50%)}
+#chrome>span{position:absolute;font-size:12px;letter-spacing:.2em;line-height:1.6;color:rgba(244,241,234,.78)}
+#chrome em{display:block;font-style:normal;letter-spacing:.1em;color:var(--ink)}
+.li{position:fixed;top:calc(var(--m) + 12px);right:calc(var(--m) + 14px);z-index:30;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:9px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none;background:rgba(12,16,24,.78);border:1px solid var(--line)}
+.li:hover{border-color:var(--warm);color:var(--warm)}
+#load{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#000;transition:opacity .6s}#load.off{opacity:0;pointer-events:none}
+#load svg{width:80px;animation:sp 2.4s linear infinite}#load circle{fill:none;stroke-width:3;stroke:rgba(244,241,234,.14)}#load circle+circle{stroke:#8fb08f;stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:214;transition:stroke-dashoffset .3s}
+@keyframes sp{to{transform:rotate(360deg)}}
+main{position:relative;z-index:10}
+</style></head><body>
+<div id="scene" aria-hidden="true"></div><div id="foot"></div><div id="grain" aria-hidden="true"></div><div id="scrim"></div><div id="rail"></div><div id="fog"></div>
+<div id="load" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34"/></svg></div>
+<div id="chrome" aria-hidden="true"><i></i><b style="top:var(--m);left:var(--m)">+</b><b style="top:var(--m);left:calc(100% - var(--m))">+</b><b style="top:calc(100% - var(--m));left:var(--m)">+</b><b style="top:calc(100% - var(--m));left:calc(100% - var(--m))">+</b>
+<span style="top:calc(var(--m) + 16px);left:calc(var(--m) + 20px)"><em>Harnoorpreet Sekhon</em>Data Analyst</span><span class="wide" style="bottom:calc(var(--m) + 14px);left:calc(var(--m) + 20px)">Data · AI · Stories</span><span class="wide" style="bottom:calc(var(--m) + 14px);right:calc(var(--m) + 20px)">Portfolio, 2026</span><span class="wide" style="top:50%;right:calc(var(--m) + 8px);writing-mode:vertical-rl;transform:translateY(-50%)">Based in Mohali, India</span></div>
+<a class="li" href="https://www.linkedin.com/in/harnoorpreet-sekhon/"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4v12H3zM5 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 5 3zM10 9h3.8v1.7c.6-1 1.9-2 3.9-2 3.6 0 4.3 2.3 4.3 5.3V21h-4v-6.200c0-1.500 0-3.100-1.900-3.100s-2.100 1.500-2.100 3V21h-4z"/></svg>LinkedIn</a>
+<main>
+<style>
+#hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 24px 5vh}
+h1{font:400 clamp(34px,7.2vw,84px)/1 Mansalva,cursive;text-shadow:0 2px 26px rgba(9,33,22,.45)}
+#hero p{text-wrap:balance;max-width:min(640px,88vw);margin-top:16px;font-size:clamp(15px,1.25vw,18px);line-height:1.5;text-shadow:0 1px 12px rgba(9,33,22,.7)}
+.cue{margin-top:3vh;font-size:13px;letter-spacing:.2em;color:var(--ink);display:grid;justify-items:center;gap:10px}
+.cue i{width:1px;height:44px;background:rgba(244,241,234,.3);position:relative;overflow:hidden}.cue i::after{content:"";position:absolute;left:-1px;width:3px;height:9px;border-radius:2px;background:var(--warm);animation:dot 1.9s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes dot{from{transform:translateY(-10px)}to{transform:translateY(46px)}}
+#resume{padding:20vh 24px 12vh}
+#resume h2,#gt{font:600 clamp(32px,5vw,56px)/1.05 "Cormorant Upright",Georgia,serif;letter-spacing:.02em}
+#resume h2,#tl{width:min(480px,90vw);margin:0 6vw 0 auto}
+#tl{position:relative;margin-top:max(12vh,96px);list-style:none}#tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(rgba(244,241,234,.45),rgba(244,241,234,.08))}
+.en{position:relative;padding:0 0 52vh 34px}.en:last-child{padding-bottom:44vh}
+.en::before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 4px rgba(255,217,179,.16)}
+.en small{display:block;font-size:14px;letter-spacing:.14em;color:rgba(244,241,234,.86);margin-bottom:6px}
+.en h3{font-size:clamp(21px,2.4vw,28px);font-weight:600;line-height:1.2}.en .gp{position:absolute;left:34px;bottom:100%;margin-bottom:14px;font:600 clamp(26px,2.6vw,34px)/1.1 "Cormorant Upright",Georgia,serif;color:var(--warm)}.en .ro{margin-top:5px;color:rgba(244,241,234,.92)}
+.en .lg{display:block;height:88px;width:auto;max-width:230px;object-fit:contain;padding:8px 12px;margin:10px 0 12px;background:#fffdf8;border-radius:10px}.en .sp{margin-top:12px;font-size:clamp(17px,1.5vw,20px);color:var(--warm)}.en h4{margin-top:20px;font-size:16px;font-weight:600;color:var(--warm)}.en h4+ul{margin-top:8px}
+.en ul{list-style:none;margin-top:16px;display:grid;gap:9px}.en li li,.en ul li{position:relative;padding-left:1.4em;font-size:15.5px;line-height:1.55}.en ul li::before{content:"—";position:absolute;left:0;color:var(--muted)}
+.en .go{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,217,179,.6);color:var(--warm);text-decoration:none;font-size:15px}.en .go:hover{background:rgba(255,217,179,.14)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.en>div{animation:up both linear;animation-timeline:view();animation-range:entry 0% entry 45%}}}
+@keyframes up{from{opacity:0;translate:0 40px}}
+.en .lg[src*="gn"]{height:78px}
+</style>
+<section id="hero"><h1>About Harnoorpreet</h1>
+<p>I&rsquo;m a data analyst working where data, AI and business meet. I turn data into stories, ideas into tools and &ldquo;what if?&rdquo; into reality, and I learn a technology by building with it.</p>
+<div class="cue" aria-hidden="true">Scroll<i></i></div></section>
+<section id="resume"><h2>Résumé</h2><ol id="tl">
+<li class="en" data-cam="e1"><h3 class="gp">Education</h3><div><small>2020 – 2024</small><img class="lg" src="p/logo-ti.png" alt="Thapar Institute logo"><h3>Thapar Institute of Engineering &amp; Technology</h3><p class="ro">BTech</p><p class="sp">Specialisation: Biotechnology</p></div></li>
+<li class="en" data-cam="e4"><div><small>2025 – 2027</small><img class="lg" src="p/logo-bits.png" alt="BITS Pilani logo"><h3>BITS Pilani</h3><p class="ro">MBA</p><p class="sp">Specialisation: AI for Business</p></div></li>
+<li class="en" data-cam="e2"><h3 class="gp">Experience</h3><div><small>2023 – 2025</small><h3>The Future University</h3><p class="ro">Entrepreneur in Residence, Business Analyst Intern</p><ul><li>Entrepreneur in Residence, June 2024 to January 2025: business and financial analysis, SQL, Excel, agile</li><li>Intern, July to December 2023: data management, analytics, marketing, business development</li></ul></div></li>
+<li class="en" data-cam="e3"><div><small>2025 – Now</small><img class="lg" src="p/logo-gn.png" alt="Growth Natives logo"><h3>Growth Natives</h3><p class="ro">Data Analyst</p><h4>What I do</h4><ul><li>Analyse data and turn it into clear visual reports with Power BI and Python</li><li>Share what I know by answering questions in the Power BI and Microsoft Fabric community</li></ul><h4>Achievements</h4><ul><li>Named a Power BI Community Super User for FY25–26</li><li>Earned Microsoft’s Fabric Analytics Engineer and Power BI Data Analyst certifications</li></ul></div></li>
+</ol></section>
+<style>
+#works{--w:min(880px,78vw);position:relative}
+#pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#gt{position:absolute;top:clamp(16px,4vh,36px);left:clamp(24px,4vw,60px);z-index:2;font-size:clamp(26px,3vw,38px)}
+#tr{display:flex;height:100%;padding-left:100vw;width:max-content;will-change:transform}
+.pn{width:var(--w);height:100%;padding:clamp(76px,12vh,120px) clamp(28px,5vw,76px) 80px;display:flex;flex-direction:column;gap:clamp(14px,3vh,34px);background:rgba(16,20,28,.88);border-left:1px solid var(--line)}
+.pn h3{font-size:clamp(28px,3.4vw,44px);font-weight:600;line-height:1.06}.pn .tg{margin-top:8px;color:var(--muted);font-size:15px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.hd img,.hd .art{flex:none;width:clamp(150px,22vw,250px);aspect-ratio:3/2;object-fit:cover;object-position:50% 20%;border-radius:12px;border:1px solid var(--line)}
+.pn ul{list-style:none}.pn li{border-bottom:1px solid rgba(244,241,234,.12)}.pn li:last-child{border:0}
+.ln{display:flex;justify-content:space-between;align-items:baseline;gap:24px;width:100%;min-height:44px;padding:clamp(9px,1.6vh,18px) 0;background:none;border:0;text-align:left;font-size:16px;line-height:1.35}
+button.ln{cursor:pointer;transition:padding .3s}button.ln:hover,button.ln:focus-visible{padding-left:10px;color:var(--warm)}
+.ln span+span{color:var(--warm);font-size:14px;text-align:right}.ln .q{color:var(--muted)!important}
+.app{width:min(760px,66vw)}.app>img{flex:0 1 auto;min-height:0;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 0;border-radius:14px;border:1px solid var(--line)}.app .ab{max-width:62ch;font-size:17px;line-height:1.6;color:rgba(244,241,234,.88)}
+.app .go{align-self:flex-start;flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid rgba(255,217,179,.6);color:var(--warm);text-decoration:none}.app .go:hover{background:rgba(255,217,179,.14)}
+.ft{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:14.5px}
+.art{display:grid;place-items:center}.art i{height:92%;aspect-ratio:1;background:url(stickers.webp) 0 0/400%}
+#pg{position:absolute;bottom:clamp(22px,4vh,40px);left:50%;translate:-50%;width:min(280px,40vw);height:2px;background:rgba(244,241,234,.2)}#pg i{display:block;height:100%;background:var(--warm);transform-origin:0;transform:scaleX(0)}
+@media (max-width:640px){#grain{opacity:.32}
+ .wide{display:none}#rail{display:none}.li{padding:0 14px}
+ .en{padding-left:26px}.en .gp{left:26px;text-shadow:0 1px 10px rgba(0,0,0,.7)}.en>div{background:rgba(10,13,20,.62);border-radius:16px;padding:18px 20px}
+ #resume{padding:48vh 16px 12vh}#resume h2,#tl{width:100%;margin-inline:0}#resume h2{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+ .en{padding-bottom:64vh}
+ #works{height:auto!important}#pin{position:static;height:auto;overflow:visible}#gt{position:static;padding:40px 22px 20px}
+ #tr{display:block;width:auto;height:auto;padding:0;transform:none!important}.pn,.app{width:100%;height:auto;padding:44px 22px;border-left:0;border-top:1px solid var(--line);background:rgba(16,20,28,.9)}.hd{display:block}.hd img,.hd .art{margin-top:20px;width:100%;max-width:300px}#pg{display:none}
+}
+@media (min-width:641px) and (max-height:760px){.hd img,.hd .art{width:170px}.ln{padding:5px 0;min-height:40px;font-size:15px}.pn{padding-top:70px;gap:12px}.pn h3{font-size:30px}}
+dialog{margin:auto;width:min(1000px,calc(100vw - 32px));max-height:calc(100dvh - 48px);border:1px solid var(--line);border-radius:20px;background:#1d2124;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(4,6,10,.72)}
+#x{position:sticky;float:right;top:14px;margin:14px 14px -60px 0;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(10,13,20,.8);cursor:pointer;font-size:16px;z-index:2}
+#pic{aspect-ratio:16/9;background:#2a2f33;overflow:hidden}#pic img{width:100%;height:100%;object-fit:cover;display:block}
+#art{max-width:720px;margin:auto;padding:36px 24px 48px}#art h3{font-size:clamp(28px,3.4vw,42px);line-height:1.1}#art .tg{color:var(--warm);margin:8px 0 18px}#art p{font-size:17px;line-height:1.7}
+#go{display:inline-flex;align-items:center;min-height:48px;margin-top:26px;padding:0 24px;border:1px solid rgba(255,217,179,.6);border-radius:99px;color:var(--warm);text-decoration:none}#go:hover{background:rgba(255,217,179,.12)}#go[hidden]{display:none}
+.match{height:100%;display:grid;align-content:center;gap:clamp(5px,1.2vw,14px);padding:0 10%;font-weight:500}.match div{display:grid;grid-template-columns:90px 1fr 44px;gap:12px;align-items:center}.match i{height:clamp(8px,1.6vw,16px);border-radius:9px;background:var(--warm)}
+.tones{height:100%;display:grid;grid-template-columns:repeat(6,1fr)}
+</style>
+<section id="works" aria-label="Works"><div id="pin"><h2 id="gt">Works</h2><div id="tr"></div><div id="pg" aria-hidden="true"><i></i></div></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Close">✕</button><div id="pic"></div><div id="art"><h3 id="dt"></h3><p class="tg" id="ds"></p><p id="dd"></p><a id="go">Open the app ↗</a></div></dialog>
+<script>{
+const P={
+letters:['Little Letters','Advent calendar','letters','An advent calendar made of kind words. Friends leave notes through one shared link, each note becomes a locked door, and only the calendar’s owner can open and read them.','https://little-letters-advent-calendar.lovable.app'],
+mood:['Mood & Mind','Wellness companion','mood','Plans the day around the energy you actually have. Short check-ins for body, mind and heart learn your own patterns, then suggest a routine you can edit.','https://mood-and-mind.lovable.app'],
+run:['RunRoute','Route planner','runroute','Pick a distance and a starting point, and it draws up to three running routes on a map, with turn-by-turn directions and GPS tracking.','https://daily-route-loop.lovable.app'],
+has:['Haseenaa','Clothing store','haseenaa','An online home for a clothing brand: an endless lookbook, customer accounts and order history, with orders sent over WhatsApp, details already filled in.','https://haseenaabyhasneet.lovable.app'],
+lore:['Little Lore','Happiness jar','lore','A happiness jar for your phone. Write down what made you smile, roll it into the jar, and pull out a memory when you need one.'],
+career:['CareerPilot AI','Job search','*m','A job-search assistant that shows why a role fits, helps tailor a résumé truthfully and tracks every application. The bars show how its match score is weighted.'],
+noshow:['No Show Reducer','Clinic dashboard','noshow','A dashboard for clinics and physiotherapists in India to manage appointments and see their real no-show rate. WhatsApp reminders are planned.'],
+frame:['Frame Studio','Photo keepsakes','frame','Turns photos into keepsakes with polaroid, postage stamp, film strip and ornate frames, plus stickers and captions.'],
+shade:['ShadeAI','Beauty tech','*t','Built after losing to foundation shade names once too often. A selfie goes in; skin tone, undertone and foundation and blush matches come out.']};
+const E=s=>s.replace(/&/g,'&amp;'),row=k=>`<li><button class="ln" data-p="${k}"><span>${E(P[k][0])}</span><span>${P[k][1]}</span></button></li>`,fact=([a,b])=>`<li><div class="ln"><span>${a}</span><span class="q">${b}</span></div></li>`;
+const pn=(t,g,img,l,f)=>`<article class="pn"><div class="hd"><div><h3>${t}</h3><p class="tg">${g}</p></div>${img}</div><ul>${l}</ul>${f?`<p class="ft">${f}</p>`:''}</article>`;
+const pic=n=>`<img src="p/${n}.jpg" alt="">`,st=(x,y,c)=>`<div class="art" style="background:${c}"><i style="background-position:${x/3*100}% ${y/3*100}%"></i></div>`;
+const app=k=>{const [n,t,i,d,u]=P[k];return `<article class="pn app"><div><h3>${E(n)}</h3><p class="tg">${t}</p></div><img src="p/${i}.jpg" alt="${E(n)} home screen"><p class="ab">${E(d)}</p><a class="go" href="${u}">Open the app ↗</a></article>`};
+tr.innerHTML=['letters','mood','run','has'].map(app).join('')
++pn('In the workshop','More apps, still being built',pic('noshow'),['lore','career','noshow','frame','shade'].map(row).join(''))
++pn('Skills','What I work with',st(2,0,'#5f7f63'),[['Analytics','Power BI, DAX, Microsoft Fabric'],['Querying and code','SQL, Python'],['Spreadsheets','Excel, pivot tables, VLOOKUP'],['Web and marketing','Google Analytics, marketing'],['Business','Business and financial analysis, agile'],['AI','App building with Lovable, generative AI']].map(fact).join(''))
++pn('Certifications','Proof I did the homework',st(3,2,'#8c5a4a'),[['Fabric Analytics Engineer Associate','Microsoft, 2026'],['Power BI Data Analyst Associate','Microsoft, earned 2025'],['Derive Insights from BigQuery Data','Google, 2026'],['Generative AI Fundamentals','Databricks, 2025'],['Generative AI: Introduction and Applications','IBM, 2025'],['SQL, Basic and Intermediate','HackerRank, 2025'],['Frontline Manager, two certifications','Gong, 2025'],['Dashboards with Power BI','GrowthSchool']].map(fact).join(''));
+const art={'*m':'<div class="match">'+[['Skills',45],['Role',20],['Location',15],['Experience',10],['Salary',10]].map(([n,v])=>`<div><span>${n}</span><i style="width:${v/45*100}%"></i><span>${v}%</span></div>`).join('')+'</div>','*t':'<div class="tones">'+['#f6d9c4','#efc7a8','#e3b08a','#d29a70','#bd8157','#a56b45','#f3c3b4','#e8a797','#d98b7d','#8c5636','#6f412a','#4f2c1e'].map(c=>`<i style="background:${c}"></i>`).join('')+'</div>'};
+tr.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const [n,s,i,d,u]=P[b.dataset.p];dt.textContent=n;ds.textContent=u?s:s+', in progress';dd.textContent=d;pic_.innerHTML=art[i]||`<img src="p/${i}.jpg" alt="">`;go.hidden=!u;if(u)go.href=u;else go.removeAttribute('href');dlg.showModal();dlg.scrollTop=0;document.documentElement.style.overflow='hidden'};
+const pic_=document.getElementById('pic');
+dlg.onclose=()=>document.documentElement.style.overflow='';x.onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+// film grain tile
+const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256);for(let i=0;i<im.data.length;i+=4){const r=Math.random(),v=r<.07?70+r*600:205+Math.random()*50;im.data[i]=v*.96;im.data[i+1]=v;im.data[i+2]=v*.98;im.data[i+3]=255}g.putImageData(im,0,0);grain.style.background=`url(${c.toDataURL()}) 0 0/256px`;
+// page-level scroll effects: overlays and the sideways gallery
+const small=matchMedia('(max-width:640px)'),$=i=>document.getElementById(i),cl=v=>Math.max(0,Math.min(1,v)),W=$('works');let range=0;
+const size=()=>{range=small.matches?0:Math.max(0,tr.scrollWidth-innerWidth);W.style.height=small.matches?'':`calc(100vh + ${range}px)`;roll()};
+function roll(){const y=scrollY,h=innerHeight,top=W.getBoundingClientRect().top;$('chrome').style.opacity=cl(1-y/280);$('foot').style.opacity=cl(1-y/(h*.6));$('scrim').style.opacity=cl(y/520)*(small.matches?.35:.55);$('rail').style.opacity=cl((y-h*.5)/(h*.6));
+ const a=cl(1-y/(h*.5));hero.style.opacity=a;hero.style.filter=a<1&&a>0?`blur(${(1-a)*12}px)`:'';
+ $('fog').style.opacity=cl((h-top)/(h*.5))*.45;if(!small.matches){const s=Math.max(0,Math.min(range,-top));tr.style.transform=`translateX(${-s}px)`;$('pg').firstChild.style.transform=`scaleX(${range?s/range:0})`}$('gt').style.opacity=small.matches?1:cl((h*.3-top)/(h*.3))}
+addEventListener('scroll',roll,{passive:true});addEventListener('resize',size);new ResizeObserver(size).observe(tr);size();
+// keyboard focus brings the right panel into view
+tr.addEventListener('focusin',e=>{if(small.matches)return;pin.scrollLeft=0;const p=e.target.closest('.pn'),r=p.getBoundingClientRect();if(r.left<0||r.right>innerWidth)scrollTo({top:W.offsetTop+p.offsetLeft-(innerWidth-p.offsetWidth)/2,behavior:'instant'})});
+}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.js"}}</script>
+<script type="module" src="scene.js"></script>
+</body></html>
